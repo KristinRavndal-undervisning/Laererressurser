@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lærerressurser</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, sans-serif;
+      background: #f1f2f2;
+      color: #2b2f33;
+      min-height: 100vh;
+    }
+
+    .page { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem 3rem; }
+
+    /* ---- hero ---- */
+    .hero { text-align: center; padding: 2rem 1rem 1.75rem; }
+
+    h1 {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: clamp(30px, 9vw, 42px);
+      background: linear-gradient(to right, #3a3f44 0%, #3a3f44 35%, #0f8f83 50%, #3a3f44 65%, #3a3f44 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 8px;
+      line-height: 1.15;
+    }
+
+    /* ---- ressursliste ---- */
+    .section-label {
+      font-size: 11px; font-weight: 600; color: #666b70;
+      letter-spacing: .08em; text-transform: uppercase;
+      margin: 2rem 0 10px;
+    }
+
+    .task-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    @media (min-width: 768px) { .task-grid { grid-template-columns: 1fr 1fr; } }
+
+    .task-card {
+      background: #fff;
+      border: 1px solid #dcdfe1;
+      border-radius: 0 10px 10px 0;
+      padding: 1rem 1.1rem;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      transition: background .15s, border-color .15s;
+    }
+    .task-card:hover { background: #f8f9f9; border-color: #b4babe; }
+    .task-card.accent-teal { border-left: 4px solid #14a89a; }
+    .task-card.accent-coral  { border-left: 4px solid #ff7059; }
+    .task-card.accent-yellow { border-left: 4px solid #f5b82e; }
+    .task-card.accent-teal:hover { border-left-color: #14a89a; }
+    .task-card.accent-coral:hover  { border-left-color: #ff7059; }
+    .task-card.accent-yellow:hover { border-left-color: #f5b82e; }
+
+    .task-text { flex: 1; min-width: 0; }
+    .task-title { font-size: 15px; font-weight: 500; color: #2b2f33; margin-bottom: 3px; }
+    .task-desc  { font-size: 13px; color: #666; line-height: 1.4; }
+    .task-arrow { color: #bbb; font-size: 20px; flex-shrink: 0; line-height: 1; }
+
+    .empty {
+      grid-column: 1 / -1; text-align: center; padding: 2rem 1rem;
+      border: 1px dashed #b4babe; border-radius: 10px;
+      color: #666b70; font-size: 14px;
+    }
+
+    /* ---- footer ---- */
+    footer {
+      text-align: center; margin-top: 2.5rem; color: #999; font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <div class="hero">
+    <h1>Lærerressurser</h1>
+  </div>
+
+  <p class="section-label">Ressurser</p>
+  <div class="task-grid" id="taskGrid"></div>
+
+  <footer></footer>
+
+</div>
+<script>
+  /* ============================================================
+     LEGG TIL ELLER ENDRE RESSURSER HER
+     ============================================================
+     Hvert objekt har:
+       title  – navn på ressursen
+       desc   – kort beskrivelse
+       href   – filnavn i dette repoet, eller en full nettadresse (https://...)
+
+     Slik legger du til en ny ressurs:
+       1. Kopier eksempellinjen under og lim den inn før ];
+       2. Fjern // foran linjen
+       3. Endre title, desc og href
+
+     Så lenge listen er tom, viser siden «Her kommer det ressurser snart.»
+  ============================================================ */
+  const resources = [
+    // { title: "Navn på ressursen", desc: "Kort beskrivelse", href: "Filnavn.html" },
+  ];
+  /* ============================================================ */
+
+  const accents = ['accent-teal', 'accent-coral', 'accent-yellow'];
+
+  document.getElementById('taskGrid').innerHTML = resources.map((t, i) => `
+    <a class="task-card ${accents[i % 3]}" href="${t.href}">
+      <div class="task-text">
+        <p class="task-title">${t.title}</p>
+        <p class="task-desc">${t.desc}</p>
+      </div>
+      <span class="task-arrow">›</span>
+    </a>
+  `).join('') || '<p class="empty">Her kommer det ressurser snart.</p>';
+</script>
+</body>
+</html>
